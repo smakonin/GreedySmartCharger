@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-18T03:48:16.253892+00:00",
+  "v2": "6ec1a4208cae649b9e6c177f9488e3ca5baeac172903e2f7a87682422d04a897",
+  "preflight_status": "Regression identified repeated nominal, rejected saturation events after the budget had already been exceeded at signed 1 s, A001_20120701 interval 817. Rejected nominal discharge would empty in 4.525 s while the physically selected copy was idle. No v2 matrix execution.",
+  "amendment": "When a delayed event starts outside the admissible set, R+Phi>1, no proposal is admissible. Hold selected fallback until a true physical event, input update or receipt. Keep original schedule while admissible. Raise error guard on number of local events to 512. No change to budget comparison or numerical tolerances. Preflight on observed failures, rerun entire matrix.",
+  "log": "708cfe9b813caba4b9b4c2be5ccc7c6ca170597451ddf65a9995ee857a051b58"
+}

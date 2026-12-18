@@ -36,6 +36,7 @@ def build():
     subprocess.run(command,check=True)
     write(out/'native-build.json',dict(command=command,compiler=subprocess.check_output([compiler,'--version'],text=True),source_sha256=sha(ROOT/'src/continuation.c'),binary_sha256=sha(target),built_at_utc=now()))
     print('Built',target)
+    subprocess.run([sys.executable, str(ROOT/'pv_priority.py'), 'build'], check=True)
 
 def fetch_data(source=None):
     dest=ROOT/'data/raw/ausgrid.zip';dest.parent.mkdir(exist_ok=True)

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite this software release when reusing the experiment. The accompanying article is a submission draft."
+message: "Please cite this software release when reusing the experiment."
 type: software
 title: "GreedySmartCharger: reproducible household battery-control comparison"
-version: 1.0.0
-date-released: 2026-09-28
+version: 1.1.0
+date-released: 2026-12-18
 authors:
   - family-names: Makonin
     given-names: Stephen

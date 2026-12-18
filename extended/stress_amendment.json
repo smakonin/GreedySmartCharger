@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-18T03:46:49.561804+00:00",
+  "reason": "In the first stress implementation a predicted pre-receipt shadow saturation could be scheduled repeatedly while a different true residual load made the event recede. Simulated time could stop advancing. One such case was flat 60s A004_20120701 at interval 1373. The secondary error is a zero-length hypothetical segment.",
+  "change": "On a stale sample check a hypothetical plan up to receipt, allowing saturation within the projection. Clamp first selected powers and interrupt for actual saturation, actual repair synchronization or new readings, never a repeatedly predicted-only event. Repeat all cases and random controls. Ignore aborted partial results in every estimate. No change to observed-data primary engine, fees, acceptance rule, sample or delay choices.",
+  "status": "post-start amendment, failure inspection included intermediate results. Counters exclude interrupted unfinished cases.",
+  "initial": "add965ec46525a5bfc848120755204d876cbe399bc294db7a92ff44d816b176f",
+  "errors": {
+    "RuntimeError('failed saturation split')": 12,
+    "IndexError('list index out of range')": 1
+  },
+  "initial_complete": 4,
+  "retained_log": "ddc1e07987ad9e589a1759b3cd1f265702f0ca009b7e19e6e66ef0cc68830b34",
+  "old_code": "26afefc32e0fc66d25a99ab54a55c2dd985a37242247b6f1c1fe9db76d39b280"
+}

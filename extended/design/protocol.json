@@ -1,0 +1,103 @@
+{
+  "name": "Additional-period and controller comparisons",
+  "v": 1,
+  "utc": "2026-12-18T03:27:28.517679+00:00",
+  "status": "locally fixed before extracting additional energy rows or generating new test outcomes. No public registration or independent timestamp claimed.",
+  "prior_knowledge": "The original comparison and the retrospective October PV-priority outcomes, including signed worsening and July/January trade-offs, are known. Original eight-proposal probe added after partial outcome inspection. Same archived source, overlapping people. Earlier inventory could see dates, presence and flags. These two dated test and history spans were outside all four original numerical screens. Additional periods are retrospective temporal tests, never a new field trial or independent customers.",
+  "source": {
+    "archive_sha256": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82",
+    "member": "Solar home 2011-2012.csv",
+    "member_sha256": "a7d6abd1369311a5566e00d249141fd8aec28e9faba0bc928788607d961fc8c8",
+    "provenance": "Australian solar households, third-party preservation copy, exact CSV bytes unauthenticated by publisher",
+    "snapshot_sha256": "ad062b2892b3f309cd99c57d6851f8b3689bea944814efe4479cb5a6a5e4e55e",
+    "screen_sha256": "47f086ff853c21e240ee13afab86299ed2786d1ba158b23bc689a5a93720c4e2"
+  },
+  "selection": {
+    "new_starts": [
+      "2011-09-01",
+      "2012-03-01"
+    ],
+    "prior_screened_starts": [
+      "2012-07-01",
+      "2012-10-01",
+      "2013-01-01",
+      "2013-04-01"
+    ],
+    "test_days": 30,
+    "history_days": 28,
+    "timezone": "Australia/Sydney",
+    "ids": [
+      1,
+      300
+    ],
+    "rationale": "First 30 days of first spring and autumn months of 2011/12 in the already adjudicated member. Both histories and tests avoid clock changes, one another and original screens. No search for replacement dates or cases.",
+    "channel_rules": "Require exactly one blank-quality actual row per GC, CL and GG for every history and test day, 48 finite nonnegative half-hour kWh readings with unambiguous clock. Sum GC and CL for load. GG is gross PV. No substitution or imputation. Preserve exclusions. Independent parsing and clock/overlap check before replay.",
+    "pool": "All eligible per start. Pool only these two new starts for the replication contrasts. Report individual starts, primary 131 paired old homes and four-start intersection separately. Never select on outcome. No re-tuning.",
+    "freeze": "Before numerical screening, freeze screen code, this protocol and the originally archived controller hashes. Before any new controller results, freeze the eligible case manifest, execution matrix, controller-runner hashes, software environment, preflight and input hashes. Preserve and date deviations or failures."
+  },
+  "model": {
+    "states": 501,
+    "capacity_kwh": 15,
+    "kw": 5,
+    "eta_c": 0.95,
+    "eta_d": 0.95,
+    "s0": 0,
+    "terminal_credit": 0,
+    "budget": 1,
+    "export": false,
+    "grid_charging": true,
+    "interval_seconds": 1800,
+    "forecasts": "Mean of matching slots 1 to 4 completed weeks earlier. Interval-end availability. Horizon 48 half-hours clipped at true endpoint. Local half-hour means instantaneous only in the model. Independent PFG shadow. Reset only at start of each 30 d window. Same audited October engine, strict admission, 1e-8 audit, no added spending slack."
+  },
+  "new_matrix": {
+    "flat,tou,signed": [
+      "PFG",
+      "THB",
+      "OMG",
+      "MPC-H",
+      "SCR-H",
+      "Copy",
+      "Global",
+      "MPC-PV",
+      "MPC-PV-M",
+      "SCR-PV-M"
+    ]
+  },
+  "tariffs": {
+    "flat": "0.08 all day",
+    "tou": "0.15 from 16 until 21 and 0.08 otherwise",
+    "signed": "as tou with -0.05 from 01 until 06. Deliberately adverse. All fixed prices known, CU per kWh."
+  },
+  "principal_replication": "For each of three tariffs, contrast repair (SCR-H) minus copying in mean 30 d import cost, both at 1 CU with separate trajectories. Evaluate all same-state repair proposals for extra admissions. No claim of equivalence from nonsignificance. Use preselected practical margin +/-0.10 CU (one tenth of cap) for an explicit descriptive comparison. A mean difference alone does not establish equivalence. Report point and percentile interval even on reversal.",
+  "full_admissions": "At each execution event on the actual repair path including the first proposal per interval and additional events, same s,z,R,t and proposed commitment. Count accepted by repair but rejected by copy under strict admission. Split out R+K already >1 before proposal. Also count copy exposure >1+1e-8 and changes from hypothetical coupled copying power. Report total events and initial decisions separately. Preserve numerical edge cases. Replicate original 20 indices in diagnostic homes if eligible. No extrapolation of local counts to full bills.",
+  "secondary": "Report each original five-family ranking separately by start. Report tariff means, costs vs greedy, EFC, peak, final excess, max prefix and fallback. Contrast matched MPC and matched SCR with H and greedy. Report any reversal, any failure. Original two calendar periods retain original estimand. No pooling original and additional tests for primary claims.",
+  "weights": "Pair per customer and start. Average within ID then equally across eligible IDs, keeping all windows together. Numerical ties within 1e-7 CU. Use actual per-event and per-window denominators explicitly. Include every successful matched pair. Flag failures, no imputed outcomes. Household joint criterion uses mean delta cost < -1e-7, delta EFC and peak <= 0 (also check 1e-7 roundoff).",
+  "uncertainty": {
+    "replicates": 10000,
+    "seed": 20261218,
+    "primary_length": 7,
+    "other_lengths": [
+      3,
+      14
+    ],
+    "method": "Paired circular day-block resampling of realized daily differences, identical block indices for all households and controllers in a start. Sample starts of blocks independently within each month and trim to 30 d. Also resample household IDs, retaining all their windows, independently of day blocks. Report 2.5/97.5 percentiles jointly and time only. Paired household-only October method retained per October plan. Multiplicity check for 3 reserve contrasts at quantiles .05/6 and 1-.05/6. No artificial SOC replay of shuffled days. No claim that weather years or markets were independently sampled."
+  },
+  "ancillary_original_windows": {
+    "interpretation": "Additional diagnostic comparisons on 269 old cases only. Fixed before generating their additional outcomes. Previously known cases do not become independent validation.",
+    "allowances": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "caps": "SCR-H. Report vs PFG, EFC, half-hour peak, rejection share of local decisions and time, max exposure and terminal loss, households helped. One CU was fixed, not optimized.",
+    "capacity": "5,10,15,30 kWh at 2.5 kW both ways. Original five policies, all three tariffs. Keep original 807 failures visible. Reuse audited 15 kWh results when identical.",
+    "wear": "Reoptimize both nominal and protected H requests under 0, .005, .02, .05, .1 CU per AC kWh discharged. Add at every DP stage including first. Compare energy plus throughput against all fixed policies with same charge. Energy-only guard and PFG unchanged. Report ranking, changes from fixed accounting and raw energy/throughput. No physical ageing claim.",
+    "random": "Tariff-specific Bernoulli rejection without checking prospective exposure, same proposal at own state. Cross-fit probability using mean fraction of SCR-H event rejections on all other households in that tariff. Use 20 fixed Monte Carlo seeds per case/tariff, PCG64 seed 20261218 + ID/date/tariff/replicate keys. Cheap fallback executes independent PFG flows clipped at limits (copy), no certificate. Include randomized choice using the same copy/repair fallback branch selector as a control for the fallback if feasible. Count raw prefix and terminal excesses above 1+1e-8. Report realized rejection rate. No probability tuning.",
+    "delay": "Stress SCR-H. Delay 0, 1, 30, 60, 300 seconds after each load/PV step. Assume unchanged immediate price, supervisor and battery state, with local power observations from preceding interval until receipt. Clamp stale commands to true feasible powers, integrate true energy and compare with immediate PFG. Recheck on receipt and physical events. Fall back after loss of admissibility without resetting R. Report largest realized positive excess over 1 at any prefix and at endpoint separately. No extension of the proof.",
+    "markets": "Counterfactual local-clock import rates. BC Hydro April 2025 optional flat plus time of day 0.1263 -0.05 23-07, +0.05 16-21 else base. Ontario November 2024 ULO .028 23-07, .076 weekend daytime else weekday .284 16-21, .122 other. Ignore holidays, taxes, delivery, rebates and fixed charges. Same 269 traces. Original five policies, at least PFG, nominal and protected PV-matched, no native-population or realized bill claims.",
+    "signed": "Add a negative-price storage opportunity-value benchmark using Zheng, Jaworski and Xu equation 1 (known-price specialization, negative discharge ban, zero export, constant efficiency, net-load limits, signed grid-only charging). Solve piecewise-linear continuation. Contrast held forecast first step and a local response at current measured power. Same forecast future, 24 h limit. No use of first interval energy in the supervisor. Disclose adaptations. Include simple immediate grid-only charging at negative prices and PFG elsewhere.",
+    "original_full_probes": "Same definitions as new periods. Compare full path with post hoc sample. Retain original October probes/contrasts, signs and all outcomes."
+  }
+}

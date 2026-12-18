@@ -25,3 +25,9 @@ cover-letter*
 cover_letter*
 highlights*
 els-cas-*
+
+.github/workflows/
+*.zip
+*.svg
+*.png
+*.log

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-18T03:34:08.560289+00:00",
+  "zero_fee_exact": 240,
+  "fee_exhaustive": 672,
+  "max_fee_error": 3.552713678800501e-15,
+  "max_first_action_score_excess": 4.440892098500626e-16,
+  "signed_LP": 240,
+  "signed_max_objective_or_fixed_action_error": 2.220446049250313e-15
+}

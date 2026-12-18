@@ -1,0 +1,10 @@
+tariff,scope,count,copy,repair,repair_only,reverse,common,common_changes,strict_1e8,common_strict,extra_diff,already_out,prior_above
+flat,diagnostic,400,331,331,0,0,0,0,0,0,0,0,0
+flat,event,397245,302487,302487,0,0,0,0,0,0,0,0,0
+flat,initial,387360,293859,293859,0,0,0,0,0,0,0,0,0
+signed,diagnostic,400,132,140,8,0,3,3,8,3,8,5,7
+signed,event,404719,166876,179168,12292,0,2787,2787,12292,2787,9902,9505,11371
+signed,initial,387360,160704,170960,10256,0,2267,2267,10256,2267,7875,7989,9742
+tou,diagnostic,400,345,345,0,0,0,0,0,0,0,0,0
+tou,event,397396,302748,302926,178,0,95,95,178,95,175,83,2837
+tou,initial,387360,294623,294789,166,0,93,93,166,93,165,73,2749

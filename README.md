@@ -1,14 +1,22 @@
 # GreedySmartCharger
 
-Reproducible companion code for **When Is Greedy Enough? Reserve-Based Energy Management for Grid-Connected Residential Nanogrids** (submission draft, Stephen Makonin).
+Reproducible companion code for **When Is Greedy Enough? Reserve-Based Energy Management for Grid-Connected Residential Nanogrids** by Stephen Makonin.
 
 This repository provides the fixed household experiment, compact reference results, independent checks and commands to regenerate the analysis or rerun the controllers. It contains **no manuscript, cover letter, highlights, LaTeX submission files or paper PDFs**. The exploratory development repository is preserved separately in a private archive.
 
-The main evaluation covers **138 Ausgrid households, 269 continuous 30-day windows, three known synthetic tariffs and five controller families**. All policies permit grid charging. The full matrix contains 68,595 logical rows, 54,069 successful unique physical traces and 807 retained, expected OMG parameter-domain failures. These failures are part of the design, not missing favorable results.
+## Extended comparison (v1.1.0)
+
+See [the reproduction guide](extended/README.md) for the matched photovoltaic (PV) controllers, additional periods, information and delay tests, sensitivity analyses and shared-day uncertainty intervals. Start with `python extended/check.py verify` using Python 3.11 or later. No download or compiler is needed for this check. Use `python extended/check.py tables --output runs/tables` after installing the dependencies below.
+
+The [original release](https://github.com/smakonin/GreedySmartCharger/releases/tag/v1.0.0) remains available. Its commands and comparison are described below.
+
+## Original comparison
+
+The original evaluation covers **138 Ausgrid households, 269 continuous 30-day windows, three known synthetic tariffs and five controller families**. All policies permit grid charging. The full matrix contains 68,595 logical rows, 54,069 successful unique physical traces and 807 retained, expected OMG parameter-domain failures. These failures are part of the design, not missing favorable results.
 
 ## Start here
 
-Use Python **3.14** (the recorded run used 3.14.4), a virtual environment, and a C compiler on macOS or Linux. Windows users can use WSL. The optional pure-Python backend is slower. Only standard Python tooling and the three pinned scientific packages are needed.
+Use Python **3.14** (the recorded run used 3.14.4), a virtual environment, and a C compiler on macOS or Linux. Windows users can use WSL. The optional pure-Python backend is slower. Only standard Python tooling and the four pinned scientific packages are needed.
 
 ```sh
 git clone https://github.com/smakonin/GreedySmartCharger.git
@@ -21,7 +29,7 @@ python reproduce.py test
 python reproduce.py verify
 ```
 
-`build` compiles the unchanged C recurrence locally with floating-point contraction and fast-math disabled. No platform-specific binary is distributed. `test` includes native/reference parity over 400 seeded cases and physical, meter and certificate tests. `verify` checks release hashes, equal-household cost aggregation and the six primary bootstrap screens.
+`build` compiles the original and PV-priority C recurrences locally with floating-point contraction and fast-math disabled. No platform-specific binary is distributed. `test` includes native/reference parity over 400 seeded cases and physical, meter and certificate tests. `verify` checks release hashes, equal-household cost aggregation and the six primary bootstrap screens.
 
 ### Recreate the reported analysis, without running controllers
 
@@ -48,7 +56,7 @@ For the five primary policies across all 269 windows:
 python reproduce.py run --mode primary --workers 6 --output runs/primary
 ```
 
-For the **complete matrix and diagnostics used by the article**:
+For the **complete original matrix and diagnostics**:
 
 ```sh
 python reproduce.py run --mode full --workers 6 --output runs/full
@@ -78,4 +86,4 @@ HUE was used in earlier development experiments with synthetic PV and different 
 
 ## License and citation
 
-The source code is [MIT licensed](LICENSE). Ausgrid source data and derived household traces retain Ausgrid's **CC BY 3.0 Australia** attribution terms; the code license does not relicense the data. `CITATION.cff` identifies this software release. The article is a submission draft, not a published or accepted article. No article DOI is asserted.
+The source code is [MIT licensed](LICENSE). Ausgrid source data and derived household traces retain Ausgrid's **CC BY 3.0 Australia** attribution terms; the code license does not relicense the data. `CITATION.cff` identifies this software release.

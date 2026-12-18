@@ -1,0 +1,23 @@
+{
+  "protocol": "PV-priority MPC ablation",
+  "version": 1,
+  "planned_at_utc": "2026-10-01T16:53:26.466012+00:00",
+  "primary_cost_contrasts": [
+    [
+      "MPC-PV",
+      "MPC-H"
+    ],
+    [
+      "MPC-PV-M",
+      "MPC-PV"
+    ],
+    [
+      "MPC-PV-M",
+      "MPC-H"
+    ],
+    [
+      "SCR-PV-M",
+      "MPC-PV-M"
+    ]
+  ]
+}
